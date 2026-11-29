@@ -31,6 +31,6 @@ const saveUnique = async (operation, messageFor) => {
 };
 
 // Escapa los comodines de LIKE para que la búsqueda sea literal
-const escapeLike = (value) => String(value).replace(/[\%_]/g, (char) => `\${char}`);
+const escapeLike = (value) => String(value).replace(/[\\%_]/g, (char) => `\\${char}`);
 
 module.exports = { httpError, asyncHandler, saveUnique, escapeLike };
