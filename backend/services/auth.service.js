@@ -98,7 +98,6 @@ const register = async (data) => {
   if (!(await isRegistrationOpen())) {
     throw httpError(403, 'El registro está cerrado: el comercio ya tiene administradores');
   }
-  // El primer usuario es el Dueño del panel
   const user = await createAdmin({ ...data, role: 'dueno' });
   return { token: generateToken(user), user: toPublicUser(user) };
 };
@@ -124,7 +123,6 @@ const deleteAdmin = async (id, requesterId) => {
   await user.destroy();
 };
 
-// Edición desde Equipo: además de los datos personales permite cambiar el rol
 const updateStaffMember = async (id, data, requesterId) => {
   const { role, ...profile } = data;
   if (role !== undefined) {

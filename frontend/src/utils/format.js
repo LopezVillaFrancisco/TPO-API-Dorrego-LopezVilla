@@ -19,7 +19,6 @@ export const BADGE_OPTIONS = [
 
 const BADGE_LABELS = Object.fromEntries(BADGE_OPTIONS.map((option) => [option.value, option.label]));
 
-// Mismo listado que Product.TAGS en el backend
 export const TAG_OPTIONS = [
   { value: 'sin_tacc', label: 'Sin TACC' },
   { value: 'vegetariano', label: 'Vegetariano' },

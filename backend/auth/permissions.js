@@ -1,9 +1,5 @@
 const AdminUser = require('../models/AdminUser.model');
 
-// Roles escalonados: cada uno puede lo mismo que el siguiente y algo más.
-//   dueno     → todo, incluido Equipo y datos del Comercio
-//   encargado → carta completa, mensajes completos y respuestas rápidas
-//   atencion  → responder mensajes (sin eliminar) y marcar platos agotados o disponibles
 const { ROLES } = AdminUser;
 
 const PERMISSIONS = {
@@ -20,8 +16,6 @@ const PERMISSIONS = {
 
 const can = (role, permission) => Boolean(PERMISSIONS[permission]?.includes(role));
 
-// Se usa después de authorization. Lee el usuario de la base en cada pedido para que un cambio
-// de rol o una baja tengan efecto en el momento, sin esperar a que venza el token.
 const loadUser = async (req, res, next) => {
   try {
     const user = await AdminUser.findByPk(req.decoded.id);

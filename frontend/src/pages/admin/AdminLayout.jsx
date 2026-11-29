@@ -44,7 +44,6 @@ export default function AdminLayout() {
     businessApi.get().then(setBusiness).catch(() => null);
   }, []);
 
-  // Las consultas nuevas aparecen sin recargar: cada minuto con la pestaña visible y al volver a ella
   useEffect(() => {
     refreshPending();
     const refreshIfVisible = () => {

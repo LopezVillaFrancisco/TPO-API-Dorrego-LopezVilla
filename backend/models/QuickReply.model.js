@@ -1,7 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../databases/database');
 
-// Respuestas guardadas que el equipo inserta al contestar una consulta
 const QuickReply = sequelize.define(
   'QuickReply',
   {

@@ -139,7 +139,6 @@ const createProduct = async (data) => {
 const updateProduct = async (id, data, role) => {
   const { images, ...fields } = data;
 
-  // Sin permiso de edición de la carta, solo se puede cambiar la disponibilidad
   if (role && !can(role, 'menu.edit')) {
     const extra = Object.keys(data).filter((key) => key !== 'isAvailable');
     if (extra.length || data.isAvailable === undefined) {

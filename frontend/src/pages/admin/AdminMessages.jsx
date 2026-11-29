@@ -102,7 +102,6 @@ function MessageRow({ message, selected, onSelect }) {
 }
 
 function ReplyBox({ message, replies, onManageReplies, onReplied }) {
-  // onManageReplies llega vacío cuando el rol no puede editar las respuestas rápidas
   const firstName = firstNameOf(message.name);
   const [text, setText] = useState(`Hola ${firstName}, `);
   const textareaRef = useRef(null);
@@ -111,11 +110,9 @@ function ReplyBox({ message, replies, onManageReplies, onReplied }) {
   const mail = mailtoUrl(message.email, `Re: ${message.subject}`, text);
   const answered = message.status === 'respondido';
 
-  // Inserta la respuesta guardada donde está el cursor (o al final) y reemplaza {nombre}
   const insert = (reply) => {
     const snippet = reply.text.replaceAll('{nombre}', firstName);
     const area = textareaRef.current;
-    // Si el cuadro nunca tuvo el foco, el cursor del navegador queda en 0: en ese caso se agrega al final
     const useCursor = area && caretRef.current;
     const start = useCursor ? area.selectionStart : text.length;
     const end = useCursor ? area.selectionEnd : text.length;
@@ -367,12 +364,9 @@ export default function AdminMessages() {
       const message = messages.find((item) => item.id === id);
       if (message?.status === 'pendiente') changeStatus(message, 'leido');
     },
-    // changeStatus no cambia entre renders de forma relevante
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [messages]
   );
 
-  // ?id= abre una consulta puntual (por ejemplo desde la pantalla Hoy)
   const linkedId = Number(searchParams.get('id')) || null;
   useEffect(() => {
     if (status !== 'ready' || !linkedId) return;

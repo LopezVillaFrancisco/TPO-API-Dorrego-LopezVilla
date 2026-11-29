@@ -24,8 +24,6 @@ const checkLength = (field, value) => {
 };
 
 const createMessage = async ({ name, email, phone, subject, message, website }) => {
-  // Campo trampa: el formulario lo deja oculto y vacío; si llega completo es un bot.
-  // Se responde como si se hubiera guardado para no darle pistas.
   if (clean(website)) {
     return { id: null, status: 'pendiente' };
   }
@@ -55,7 +53,6 @@ const createMessage = async ({ name, email, phone, subject, message, website }) 
   return ContactMessage.create(data);
 };
 
-// Por defecto lista la bandeja (no archivadas). archived=true lista solo las archivadas.
 const getMessages = async ({ status, search, archived }) => {
   const where = { archivedAt: archived === 'true' || archived === true ? { [Op.ne]: null } : null };
 
@@ -73,7 +70,6 @@ const getMessages = async ({ status, search, archived }) => {
   return ContactMessage.findAll({ where, order: [['createdAt', 'DESC']] });
 };
 
-// Conteos livianos para el menú del panel, que los consulta cada minuto
 const getSummary = async () => {
   const inbox = { archivedAt: null };
   const [pending, unanswered] = await Promise.all([
@@ -88,8 +84,6 @@ const adminName = async (adminId) => {
   return admin ? `${admin.firstName} ${admin.lastName}`.trim() : null;
 };
 
-// Acepta { status }, { internalNote } y/o { archived }.
-// Al pasar a "respondido" se registra cuándo y quién; si vuelve a otro estado, se limpia.
 const updateMessage = async (id, { status, internalNote, archived }, adminId) => {
   if (status === undefined && internalNote === undefined && archived === undefined) {
     throw httpError(400, 'Indicá status, internalNote o archived');

@@ -30,7 +30,6 @@ if (fs.existsSync(envPath)) {
 
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
-// En producción no se arranca con valores inseguros por defecto
 if (NODE_ENV === 'production') {
   ['JWT_SECRET', 'CORS_ORIGIN'].forEach((key) => {
     if (!process.env[key]) throw new Error(`[config] Falta la variable ${key}, obligatoria en producción`);

@@ -1,4 +1,3 @@
-// Límite simple de pedidos por IP, en memoria. Alcanza para una sola instancia del servidor.
 const rateLimit = ({ windowMs, max, message }) => {
   const hits = new Map();
 

@@ -9,7 +9,6 @@ import { thumbUrl } from '../../utils/photo';
 const SAVED_KEY = 'contact-data';
 const EMPTY = { name: '', email: '', phone: '', message: '', website: '' };
 
-// Nombre, email y teléfono se recuerdan en este dispositivo para no volver a escribirlos
 const readSaved = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVED_KEY)) || {};
@@ -135,7 +134,6 @@ export default function ContactSheet({ open, onClose, product, business }) {
               onChange={update('message')}
             />
           </FormField>
-          {/* Campo trampa para bots: oculto para personas y lectores de pantalla */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label>
               Sitio web

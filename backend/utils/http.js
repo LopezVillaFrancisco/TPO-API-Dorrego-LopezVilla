@@ -1,6 +1,3 @@
-// Errores con código HTTP y wrapper para controllers async.
-// Los controllers devuelven { status?, data?, message? } y el error handler de app.js formatea los errores.
-
 const httpError = (statusCode, message) => Object.assign(new Error(message), { statusCode });
 
 const asyncHandler = (handler) => async (req, res, next) => {
@@ -17,7 +14,6 @@ const asyncHandler = (handler) => async (req, res, next) => {
   }
 };
 
-// Traduce violaciones de unicidad de Sequelize a un 409 con un mensaje propio
 const saveUnique = async (operation, messageFor) => {
   try {
     return await operation();
@@ -30,7 +26,6 @@ const saveUnique = async (operation, messageFor) => {
   }
 };
 
-// Escapa los comodines de LIKE para que la búsqueda sea literal
 const escapeLike = (value) => String(value).replace(/[\\%_]/g, (char) => `\\${char}`);
 
 module.exports = { httpError, asyncHandler, saveUnique, escapeLike };

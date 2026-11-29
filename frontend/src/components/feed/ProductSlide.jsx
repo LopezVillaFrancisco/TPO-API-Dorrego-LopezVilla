@@ -36,7 +36,6 @@ function UnavailableTag() {
   );
 }
 
-// En el celular la descripción va sobre la foto: se muestran 3 líneas y el resto con "Ver más"
 function MobileDescription({ text, width }) {
   const ref = useRef(null);
   const [expanded, setExpanded] = useState(false);

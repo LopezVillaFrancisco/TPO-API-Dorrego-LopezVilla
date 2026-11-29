@@ -5,7 +5,6 @@ const ProductImage = require('./ProductImage.model');
 
 const BADGE_TYPES = ['ninguno', 'descuento', 'nuevo', 'mas_vendido', 'recomendado_chef', 'ultimas_unidades'];
 
-// Etiquetas informativas para el cliente: dieta, alérgenos y otras características del plato
 const TAGS = ['sin_tacc', 'vegetariano', 'vegano', 'sin_lactosa', 'picante', 'frutos_secos', 'con_alcohol', 'para_compartir'];
 
 const isBadgeExpired = (expiresAt) => Boolean(expiresAt) && new Date(expiresAt) < new Date();

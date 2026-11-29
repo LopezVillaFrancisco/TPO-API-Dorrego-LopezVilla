@@ -18,7 +18,6 @@ const apiRouter = require('./routes/api');
 
 const app = express();
 
-// Detrás de un proxy (Render, Railway, etc.) hace falta para que req.ip sea la IP real del cliente
 if (config.TRUST_PROXY) app.set('trust proxy', 1);
 
 app.use(helmet());
@@ -54,7 +53,6 @@ app.use((err, req, res, next) => {
   res.status(status).json({ status, message });
 });
 
-// sync() crea las tablas que faltan pero no agrega columnas nuevas a tablas que ya existen
 const NEW_COLUMNS = {
   products: {
     tags: { type: DataTypes.ARRAY(DataTypes.STRING(30)), allowNull: false, defaultValue: [] },
@@ -80,8 +78,6 @@ const addMissingColumns = async () => {
   }
 };
 
-// Siempre tiene que haber un Dueño: si no hay ninguno (por ejemplo, al agregar la columna role
-// a una base existente), el usuario más antiguo pasa a serlo y el resto queda como Encargado.
 const ensureOwner = async () => {
   const AdminUser = sequelize.models.AdminUser;
   if (await AdminUser.count({ where: { role: 'dueno' } })) return;

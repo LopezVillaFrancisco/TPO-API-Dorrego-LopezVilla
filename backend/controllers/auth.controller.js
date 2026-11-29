@@ -20,7 +20,6 @@ const logout = asyncHandler(async () => ({ message: 'Logout exitoso' }));
 const recoverPassword = asyncHandler(async (req) => {
   const resetToken = await AuthService.recoverPassword(req.body);
   return {
-    // Como no se envían mails, en desarrollo el token vuelve en la respuesta para poder probar el flujo
     data: config.NODE_ENV !== 'production' && resetToken ? { resetToken } : undefined,
     message: 'Si el email está registrado, se enviarán las instrucciones para recuperar la contraseña',
   };

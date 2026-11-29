@@ -22,7 +22,6 @@ const expiresLabel = (date) => {
   return `Vence en ${days} días · ${formatDay(date)}`;
 };
 
-// Arma las listas de pendientes a partir de productos y consultas
 const buildSections = (products, messages, canEdit) => {
   const now = Date.now();
   const productLink = (product) => (canEdit ? `/admin/productos?edit=${product.id}` : '/admin/productos?estado=agotados');
@@ -96,7 +95,6 @@ const buildSections = (products, messages, canEdit) => {
       })),
     },
   ];
-  // Atención no puede resolver promos ni productos incompletos: no se los mostramos
   return canEdit ? sections : sections.filter((section) => ['consultas', 'agotados'].includes(section.key));
 };
 
@@ -162,7 +160,6 @@ export default function AdminToday() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
-  // Se recarga cuando el contador del menú detecta consultas nuevas
   useEffect(() => {
     let active = true;
     Promise.all([productsApi.list(), messagesApi.list()])

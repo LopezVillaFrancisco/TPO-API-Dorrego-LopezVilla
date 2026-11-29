@@ -41,7 +41,6 @@ function RoleTag({ role }) {
   return <span className={`shrink-0 rounded-sm px-1.5 py-0.5 text-xs font-medium ${ROLE_STYLES[role] || ROLE_STYLES.atencion}`}>{roleLabel(role)}</span>;
 }
 
-// Un rol por usuario, elegido con tarjetas que explican qué puede hacer cada uno
 function RolePicker({ value, onChange, disabled, hint }) {
   return (
     <fieldset disabled={disabled}>

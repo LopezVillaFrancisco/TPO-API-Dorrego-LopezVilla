@@ -6,7 +6,6 @@ import { quickRepliesApi } from '../api';
 
 const EMPTY = { id: null, title: '', text: '' };
 
-// Alta, edición y baja de las respuestas rápidas que se usan en Mensajes
 export default function QuickRepliesManager({ open, onClose, replies, onChange }) {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});

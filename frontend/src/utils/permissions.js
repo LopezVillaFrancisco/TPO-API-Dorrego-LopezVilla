@@ -1,6 +1,3 @@
-// Mismo esquema que backend/auth/permissions.js. El panel oculta lo que el rol no puede hacer,
-// pero la API es la que realmente lo bloquea.
-
 export const ROLES = [
   { value: 'dueno', label: 'Dueño', description: 'Todo, incluido el equipo y los datos del comercio.' },
   { value: 'encargado', label: 'Encargado', description: 'Carta completa, mensajes y respuestas rápidas. Ve el equipo y el comercio sin editarlos.' },
