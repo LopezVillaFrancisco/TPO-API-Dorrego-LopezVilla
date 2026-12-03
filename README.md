@@ -5,64 +5,37 @@ Plataforma web para que un comercio gastronómico publique su carta y reciba con
 - `backend/`: API REST en Node.js con Express, Sequelize y PostgreSQL.
 - `frontend/`: aplicación en React con Vite y Tailwind CSS.
 
-## Requisitos
+## Documentación de la entrega
 
-- Node.js 20 o superior
-- Una base de datos PostgreSQL. Usamos Supabase.
+| Documento | Qué tiene |
+| --- | --- |
+| [Descripción funcional](docs/descripcion-funcional.md) | Qué hace el sistema, para el cliente y para el comercio. |
+| [Modelo de datos](docs/modelo-de-datos.md) | Diagrama de las tablas y qué guarda cada una. |
+| [Navegación](docs/navegacion.md) | Diagrama de pantallas y qué ve cada rol. |
+| [Manual de instalación](docs/instalacion.md) | Paso a paso para levantar todo desde cero y probarlo. |
 
-## Cómo levantarlo
+Otros documentos:
 
-### Backend
+- [docs/roles.md](docs/roles.md): roles del panel (Dueño, Encargado, Atención) y qué puede hacer cada uno.
+- [docs/consultas.md](docs/consultas.md): recorrido de una consulta, estados y respuesta.
+- [docs/validaciones.md](docs/validaciones.md): reglas de cada campo y límites de pedidos.
 
-```bash
-cd backend
-npm install
-```
+## Resumen de instalación
 
-Copiar `.env.example` a `.env` y completar los datos de la base y un `JWT_SECRET` propio. Después:
+El detalle está en el [manual de instalación](docs/instalacion.md). En corto:
 
-```bash
-npm run dev
-```
+1. Instalar Node.js 22 y PostgreSQL.
+2. Crear una base `menu_digital` y correr en ella `backend/crear-base.sql` y `backend/datos-ejemplo.sql`.
+3. En `backend`: `npm install`, copiar `.env.example` a `.env`, poner la contraseña de PostgreSQL y un `JWT_SECRET`, y `npm run dev`.
+4. En `frontend`: `npm install`, copiar `.env.example` a `.env` y `npm run dev`.
+5. Abrir `http://localhost:5173`. Para el panel, entrar con `duenio@demo.com` y la contraseña `demo1234`.
 
-La API queda en `http://localhost:4000/api`. Al arrancar se conecta a la base y crea las tablas que falten.
+## Base de datos
 
-### Frontend
+- `backend/crear-base.sql` crea las tablas. Si no se corre, el backend las crea solo al arrancar.
+- `backend/datos-ejemplo.sql` carga los datos del comercio, 6 categorías, 19 productos con fotos, 2 consultas, 3 respuestas rápidas y un usuario de prueba por rol (contraseña `demo1234`). Incluye un descuento vigente, uno vencido y un producto agotado.
 
-```bash
-cd frontend
-npm install
-```
-
-Copiar `.env.example` a `.env`. Si el backend corre en otro puerto o dominio, cambiar `VITE_API_URL`. Después:
-
-```bash
-npm run dev
-```
-
-La aplicación queda en `http://localhost:5173`. Para generar la versión de producción: `npm run build`.
-
-### Los dos juntos
-
-Con las dependencias instaladas en las dos carpetas, desde `frontend` se pueden levantar el backend y el frontend con un solo comando:
-
-```bash
-npm run dev:todo
-```
-
-Los mensajes de cada uno aparecen en la misma terminal con las etiquetas `back` y `front`. Con Ctrl+C se cierran los dos.
-
-### Primer uso
-
-1. Entrar a `http://localhost:5173/registro` y crear el primer administrador, que queda como **Dueño**. El registro solo está abierto mientras no exista ningún administrador; después se cierra y los demás usuarios se agregan desde el panel, en Equipo.
-2. Ingresar con el email o el usuario y la contraseña.
-3. Cargar categorías y productos desde el panel (`/admin`), o usar los datos de ejemplo.
-
-## Datos de ejemplo
-
-`backend/datos-ejemplo.sql` carga los datos del comercio, 6 categorías, 19 productos con fotos, 2 mensajes y 3 respuestas rápidas. Incluye un descuento vigente, uno vencido y un producto agotado. Cada producto tiene una descripción completa (ingredientes, preparación y porción) y sus etiquetas para el cliente, como Sin TACC, Vegetariano o Picante.
-
-Se corre en el editor SQL de la base (en Supabase, SQL Editor), después de haber levantado el backend una vez para que existan las tablas y la columna `tags`. Se puede correr más de una vez sin duplicar datos; cada vez vuelve a poner las descripciones y etiquetas de ejemplo en esos 19 productos.
+Los dos se pueden correr más de una vez sin duplicar datos.
 
 ## Variables de entorno
 
@@ -140,12 +113,6 @@ Todas las respuestas de la API tienen la forma `{ status, data, message }`. Las 
 | PATCH, DELETE | `/api/quick-replies/:id` | Sí |
 | GET, POST | `/api/admin-users` (usuarios del panel) | Sí |
 | PATCH, DELETE | `/api/admin-users/:id` (no permite eliminarse a uno mismo) | Sí |
-
-## Documentación
-
-- [docs/consultas.md](docs/consultas.md): recorrido de una consulta, estados y respuesta.
-- [docs/validaciones.md](docs/validaciones.md): reglas de cada campo y límites de pedidos.
-- [docs/roles.md](docs/roles.md): roles del panel (Dueño, Encargado, Atención) y qué puede hacer cada uno.
 
 ## Pantallas
 
