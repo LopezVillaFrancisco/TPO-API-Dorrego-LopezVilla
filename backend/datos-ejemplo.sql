@@ -1,3 +1,7 @@
+-- Datos de prueba: comercio, carta, consultas, respuestas rápidas y usuarios del panel.
+-- Correrlo después de crear-base.sql (o después de levantar el backend una vez).
+-- Se puede correr más de una vez sin duplicar datos.
+
 INSERT INTO business_info (name, social_links)
 SELECT 'La Esquina Gourmet', '{}'
 WHERE NOT EXISTS (SELECT 1 FROM business_info);
@@ -116,3 +120,11 @@ SELECT * FROM (VALUES
   ('Porciones', 'La parrillada está pensada para 2 personas; para 3 te recomendamos sumar una guarnición.', 2)
 ) AS v(title, text, ord)
 WHERE NOT EXISTS (SELECT 1 FROM quick_replies);
+
+-- Usuarios de prueba, uno por rol. La contraseña de los tres es demo1234.
+INSERT INTO admin_users (first_name, last_name, email, username, role, password, date)
+VALUES
+  ('Laura', 'Gómez', 'duenio@demo.com', 'duenio', 'dueno', '$2b$10$ft77gV2kIO/t7GVAmYfWhuiP5mxyUkY6qru6yXdVg9lDoLYhlAXMe', NOW() - INTERVAL '2 minutes'),
+  ('Martín', 'Ruiz', 'encargado@demo.com', 'encargado', 'encargado', '$2b$10$ft77gV2kIO/t7GVAmYfWhuiP5mxyUkY6qru6yXdVg9lDoLYhlAXMe', NOW() - INTERVAL '1 minute'),
+  ('Sofía', 'Paz', 'atencion@demo.com', 'atencion', 'atencion', '$2b$10$ft77gV2kIO/t7GVAmYfWhuiP5mxyUkY6qru6yXdVg9lDoLYhlAXMe', NOW())
+ON CONFLICT (email) DO NOTHING;
