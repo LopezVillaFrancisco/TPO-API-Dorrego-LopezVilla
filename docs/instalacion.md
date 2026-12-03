@@ -153,6 +153,16 @@ Algunas cosas para probar:
 
 Si se cargan solo las tablas y no los datos de ejemplo, no existe ningún usuario. En ese caso se entra a `http://localhost:5173/registro` y se crea el primero, que queda como Dueño. Después el registro se cierra solo.
 
+## Crear otro Dueño u otros usuarios
+
+Una vez que ya hay usuarios, `/registro` queda cerrado. Los usuarios nuevos los crea un Dueño desde el panel:
+
+1. Entrar como Dueño (por ejemplo, `duenio@demo.com` / `demo1234`).
+2. Ir a **Equipo** y tocar **Nuevo usuario**.
+3. Completar los datos, elegir el rol (**Dueño**, **Encargado** o **Atención**) y guardar.
+
+El rol de un usuario se puede cambiar después desde la misma pantalla. Un Encargado puede ver el equipo pero no modificarlo. Siempre tiene que quedar al menos un Dueño: el sistema no deja borrar ni cambiar de rol al último.
+
 ## Usar Supabase en vez de una base local
 
 El proyecto también funciona con una base en Supabase (así lo usamos nosotros). Cambian solo los datos de conexión de `backend/.env`: se sacan de **Connect → Session pooler** en Supabase, con `DB_SSL=true`. Los scripts se corren en el **SQL Editor** de Supabase.
