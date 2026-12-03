@@ -30,18 +30,18 @@ node -v
 
 Tiene que mostrar un número de versión, por ejemplo `v22.12.0`.
 
-## 2. Descargar el proyecto
+## 2. Descomprimir el proyecto
 
-Clonar el repositorio:
+Descomprimir el zip de la entrega en cualquier carpeta y abrir una terminal en la carpeta que se crea. Todos los comandos de este manual se corren desde ahí.
+
+Adentro hay dos carpetas: `backend` (la API) y `frontend` (la aplicación web), y la documentación en `docs/` y en `Documentacion.pdf`.
+
+Si en vez del zip se usa el repositorio de GitHub:
 
 ```bash
 git clone https://github.com/LopezVillaFrancisco/TPO-API-Dorrego-LopezVilla.git
 cd TPO-API-Dorrego-LopezVilla
 ```
-
-También se puede bajar como ZIP desde GitHub (botón **Code → Download ZIP**) y descomprimirlo.
-
-Adentro hay dos carpetas: `backend` (la API) y `frontend` (la aplicación web).
 
 ## 3. Crear la base de datos
 
